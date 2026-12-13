@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Merry Christmas — 15秒手机版宣传展示动画</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    html, body { background: #04060d; margin: 0; padding: 0; overflow: hidden; }
+  </style>
+  <script type="module" crossorigin src="./assets/promo-CTjKhA6S.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/musicEngine-DUOqw_Ra.js">
+  <link rel="stylesheet" crossorigin href="./assets/promo-fNOxZkF8.css">
+</head>
+<body>
+  <main class="promo-stage">
+    <div class="phone-frame">
+      <div class="phone-notch" aria-hidden="true"></div>
+      <canvas id="promo-canvas" width="720" height="1280"></canvas>
+      <div id="rec-badge" class="rec-badge" hidden>
+        <span class="rec-dot"></span>
+        <span id="rec-label">录制中 0.0s / 15.0s</span>
+      </div>
+    </div>
+
+    <div class="promo-controls">
+      <div class="timeline-row">
+        <div class="timeline-track">
+          <div id="timeline-fill" class="timeline-fill"></div>
+        </div>
+        <span id="time-readout" class="time-readout">00.0 / 15.0s</span>
+      </div>
+
+      <div class="action-row">
+        <button id="btn-replay" class="promo-btn">重播 15 秒动画</button>
+        <button id="btn-export" class="promo-btn primary">导出 15 秒视频</button>
+        <a href="./" class="promo-btn ghost">返回互动页</a>
+      </div>
+      <p id="export-hint" class="export-hint">9:16 竖屏高清展示（720×1280 · 含圣诞配乐），点击「导出 15 秒视频」可自动录制下载</p>
+    </div>
+  </main>
+
+</body>
+</html>

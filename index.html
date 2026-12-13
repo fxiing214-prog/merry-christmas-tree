@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Merry Christmas — 暗夜星语圣诞树</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Great+Vibes&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    html, body { background: #020308; margin: 0; padding: 0; overflow: hidden; }
+  </style>
+  <script type="module" crossorigin src="./assets/main-eNukGPoQ.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/musicEngine-DUOqw_Ra.js">
+  <link rel="stylesheet" crossorigin href="./assets/main-iUcvFBcK.css">
+</head>
+<body>
+  <canvas id="scene-canvas"></canvas>
+
+  <!-- Subtle Opening Hint -->
+  <div id="intro-hint" class="intro-hint">
+    <span>移动光晕点亮夜空 · 点击树顶星辰或挂饰唤醒冬夜</span>
+  </div>
+
+  <!-- Floating Poetic Wish Toast (when clicking ornaments) -->
+  <div id="wish-toast" class="wish-toast" aria-live="polite"></div>
+
+  <!-- Minimalist Top Bar with Independent Calligraphic Merry Christmas Emblem -->
+  <header class="top-bar ui-chrome">
+    <div class="hero-emblem" aria-label="Merry Christmas">
+      <!-- Top Calligraphic One-Stroke Tree & Star -->
+      <svg class="emblem-tree" viewBox="0 0 140 72" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- 8-pointed topper star -->
+        <path d="M70 2 L71.6 11.5 L78 7 L73.5 13.5 L83 15 L73.5 16.5 L78 23 L71.6 18.5 L70 28 L68.4 18.5 L62 23 L66.5 16.5 L57 15 L66.5 13.5 L62 7 L68.4 11.5 Z" fill="currentColor"/>
+        <!-- Flowing calligraphic ribbon Christmas tree -->
+        <path d="M70 27 C67 32, 57 35, 53 38 C59 38, 76 35, 81 38 C75 42, 52 45, 44 49 C54 47, 83 45, 92 50 C81 53, 46 54, 34 61 C47 55, 76 58, 95 62 C102 63, 108 61, 111 58"
+              stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M55 37 C63 39, 73 41, 78 40 M47 48 C59 49, 77 52, 88 51 M39 59 C54 57, 74 63, 94 64 C101 64.5, 107 62.5, 110 59.5"
+              stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.72"/>
+      </svg>
+
+      <!-- Middle Row: ✦ M E R R Y ✦ -->
+      <div class="emblem-merry-row">
+        <svg class="emblem-sparkle" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+          <path d="M9 0 L10.6 7.4 L18 9 L10.6 10.6 L9 18 L7.4 10.6 L0 9 L7.4 7.4 Z"/>
+        </svg>
+        <span class="emblem-merry">MERRY</span>
+        <svg class="emblem-sparkle" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true">
+          <path d="M9 0 L10.6 7.4 L18 9 L10.6 10.6 L9 18 L7.4 10.6 L0 9 L7.4 7.4 Z"/>
+        </svg>
+      </div>
+
+      <!-- Hero Flowing Script: Christmas -->
+      <div class="emblem-christmas">Christmas</div>
+
+      <!-- Bottom Calligraphic Wave Swash + Star & Hairlines -->
+      <svg class="emblem-footer" viewBox="0 0 220 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <!-- Sweeping calligraphic swash -->
+        <path d="M26 11 C46 21, 76 4, 112 4 C146 4, 174 17, 194 9 C174 14, 146 1, 112 1 C76 1, 48 18, 26 11 Z" fill="currentColor" opacity="0.92"/>
+        <!-- Centered 4-point star flanked by delicate hairlines -->
+        <line x1="48" y1="22" x2="96" y2="22" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.78"/>
+        <path d="M110 11 L112.2 19.8 L121 22 L112.2 24.2 L110 33 L107.8 24.2 L99 22 L107.8 19.8 Z" fill="currentColor"/>
+        <line x1="124" y1="22" x2="172" y2="22" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" opacity="0.78"/>
+      </svg>
+    </div>
+    <div class="top-actions">
+      <button id="btn-upload-audio" class="icon-pill" title="导入本地音乐 (MP3/WAV)">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M12 16V4m0 0-4 4m4-4 4 4M4 17v2a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="hide-sm">BGM</span>
+      </button>
+      <input type="file" id="audio-file-input" accept="audio/*" hidden />
+
+      <button id="btn-music" class="icon-pill" title="开关背景音乐">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M9 18V5l12-2v13" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="6" cy="18" r="3"/>
+          <circle cx="18" cy="16" r="3"/>
+        </svg>
+        <span id="music-status">OFF</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Expandable Ornament & Lighting Popover Drawer -->
+  <div id="control-drawer" class="control-drawer ui-chrome" hidden>
+    <div class="drawer-section">
+      <div class="drawer-label">点亮方式</div>
+      <div class="chip-row" id="light-mode-chips">
+        <button class="chip" data-mode="lantern">提灯寻光</button>
+        <button class="chip" data-mode="trail">星尘留痕</button>
+        <button class="chip active" data-mode="full">全景常亮</button>
+      </div>
+    </div>
+    <div class="drawer-section">
+      <div class="drawer-label">圣诞配饰</div>
+      <div class="chip-row" id="ornament-chips">
+        <button class="chip active" data-ornament="bows">蝴蝶结</button>
+        <button class="chip active" data-ornament="pearls">珍珠</button>
+        <button class="chip active" data-ornament="snowflakes">雪花</button>
+        <button class="chip active" data-ornament="stars">星星</button>
+        <button class="chip active" data-ornament="gifts">小礼物盒</button>
+      </div>
+    </div>
+    <div class="drawer-section">
+      <div class="drawer-label">文字排版</div>
+      <div class="slider-group">
+        <label class="slider-row">
+          <span class="slider-name">文字大小</span>
+          <input id="slider-text-size" type="range" min="0.6" max="1.6" step="0.05" value="1.0" />
+          <span id="val-text-size" class="slider-val">1.0x</span>
+        </label>
+        <label class="slider-row">
+          <span class="slider-name">文字间距</span>
+          <input id="slider-text-spacing" type="range" min="0.6" max="1.8" step="0.05" value="1.0" />
+          <span id="val-text-spacing" class="slider-val">1.0x</span>
+        </label>
+      </div>
+    </div>
+    <div class="drawer-section mobile-only">
+      <div class="drawer-label">触控交互</div>
+      <div class="chip-row" id="touch-mode-chips">
+        <button class="chip active" data-touch="lantern">滑动提灯</button>
+        <button class="chip" data-touch="orbit">旋转视角</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Center Frosted Glass Input Pill -->
+  <div class="bottom-dock ui-chrome">
+    <div class="glass-pill">
+      <span class="input-cursor-bar"></span>
+      <input
+        id="tree-text-input"
+        type="text"
+        value="Merry Christmas"
+        maxlength="48"
+        placeholder="输入圣诞文字..."
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <button id="btn-confirm-text" class="confirm-btn" title="确定并播放文字生长动画">确定</button>
+
+      <div class="swatch-group" id="color-swatches">
+        <button class="swatch active" data-color="#eef2fa" style="--swatch:#eef2fa" title="冷月银白（文字颜色）"></button>
+        <button class="swatch" data-color="#ffe7c2" style="--swatch:#ffe7c2" title="暖金香槟（文字颜色）"></button>
+        <button class="swatch" data-color="#a8d8ff" style="--swatch:#a8d8ff" title="极光冰蓝（文字颜色）"></button>
+        <button class="swatch" data-color="#c9b4ff" style="--swatch:#c9b4ff" title="星夜紫罗兰（文字颜色）"></button>
+        <button class="swatch" data-color="#ffc6d6" style="--swatch:#ffc6d6" title="冬日绯粉（文字颜色）"></button>
+        <label class="swatch custom-swatch" title="自定义文字颜色">
+          <input type="color" id="custom-color-picker" value="#eef2fa" />
+        </label>
+      </div>
+
+      <button id="btn-drawer" class="pill-toggle-btn" title="配饰与灯光设置" aria-expanded="false">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7">
+          <path d="M12 3l2.2 5.4L20 10l-4.5 3.6 1.5 5.4L12 16l-5 3 1.5-5.4L4 10l5.8-1.6L12 3z" stroke-linejoin="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Bottom Right Fullscreen & Hide UI Controls -->
+  <div class="corner-controls">
+    <button id="btn-hide-ui" class="corner-btn" title="沉浸模式（隐藏/显示界面）">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6z"/>
+        <circle cx="12" cy="12" r="2.5"/>
+      </svg>
+    </button>
+    <button id="btn-fullscreen" class="corner-btn ui-chrome" title="全屏显示">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6">
+        <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+</body>
+</html>
